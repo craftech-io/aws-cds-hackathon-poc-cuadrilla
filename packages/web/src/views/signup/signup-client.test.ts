@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { createWafToken } from "../../lib/waf-token";
 import { createSignupClient } from "./signup-client";
 import { type SignupStartInput, startErrorOf } from "./signup-model";
@@ -8,7 +8,7 @@ const INPUT: SignupStartInput = {
   email: "ana.prueba@example.test",
   phone: "+525512345678",
   locale: "es-MX",
-  consents: { TERMS_PRIVACY: { accepted: true, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: false, textVersion: CONSENTS_VERSION } },
+  consents: { TERMS_PRIVACY: { accepted: true, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: false, textVersion: CONTACT.textVersion } },
 };
 
 interface Sent {

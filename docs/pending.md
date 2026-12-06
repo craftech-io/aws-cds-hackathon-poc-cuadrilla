@@ -145,7 +145,9 @@ Sin los pasos 1 y 2 el envío falla (`SMS_UNAVAILABLE`) y ninguna sesión de Cog
 3. **Remitente registrado** (opcional): sin él, AWS no entrega SMS en algunos países (Estados Unidos e India, entre otros); la pantalla lo dice (`SMS_NOT_DELIVERABLE`) y ofrece el contacto de Craftech.
 4. **Cuentas de automatización.** Cada cuenta de Cognito que usa el corredor de escenarios o de pruebas y que ninguna persona usa se marca una por una: `npm run console:phone -- --stage poc --username <usuario> --automation`. Las del puente de QA (`qa:confirm-signup`) quedan marcadas solas. Las cuentas entregadas a personas (`guest-NN`) y el personal **no** se marcan: se enrolan con su celular en el próximo ingreso.
 
-## 10. Registros y borde compartido (P-10)
+## 10. Registros y borde compartido (P-10) · cerrado
+
+Cerrado el 2026-12-06 por decisión del dueño: el aviso de privacidad versión `2026-12-06` dice que la IP queda en los registros técnicos de seguridad durante 14 días, con el navegador, la página o función pedida, el resultado y la fecha, y que los registros técnicos duran 14 días (antes decía «solo una huella de la IP por 48 horas» y «30 días»). Lo que sigue es el registro de lo que pedía.
 
 Antes de fusionar el cambio de ADR-0030:
 
@@ -154,7 +156,9 @@ Antes de fusionar el cambio de ADR-0030:
 3. **Aviso de privacidad**: la línea de acceso guarda la IP en claro 14 días; el aviso (versión `2026-11-27`) dice que solo se guarda una huella de la IP por 48 horas y que los registros técnicos duran 30 días. Hace falta una versión nueva del aviso y de los términos (`packages/shared/src/legal/consents.ts`, `packages/web/public/legal/*.html`) con la validación legal de P-06.
 4. **Después del deploy**: `aws --profile craftech-demos logs put-retention-policy --log-group-name /aws/bedrock-agentcore/runtimes/<runtimeId>-DEFAULT --retention-in-days 14` (`docs/architecture.md` §17 ítem 15).
 
-## 11. Eventos de leads al circuito compartido (P-11)
+## 11. Eventos de leads al circuito compartido (P-11) · cerrado
+
+Cerrado el 2026-12-06 por decisión del dueño: el aviso de privacidad versión `2026-12-06` nombra a HubSpot entre los encargados (los datos de registro de quien aceptó el contacto, y que se quitan si la cuenta se bloquea por mal uso). Lo que sigue es el registro de lo que pedía.
 
 Antes de fusionar el cambio de ADR-0031:
 

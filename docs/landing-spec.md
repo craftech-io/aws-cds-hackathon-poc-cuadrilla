@@ -1121,7 +1121,7 @@ del email, con la ayuda "Un celular de un país de América, con el prefijo inte
 1234 5678. Lo usamos solo para verificar tu cuenta con un código por SMS." / "A mobile phone from a country in
 the Americas, with the international prefix, for example +1 415 555 0100. We use it only to verify your
 account with a code by SMS."; "Crear cuenta" sigue deshabilitado
-hasta que el número tenga `+` y de 8 a 15 dígitos. La casilla `TERMS_PRIVACY` (versión `2026-11-27`) dice
+hasta que el número tenga `+` y de 8 a 15 dígitos. La casilla `TERMS_PRIVACY` (versión `2026-11-27` del texto; desde el 2026-12-06 su versión es la `2026-12-06` de los textos legales que acepta, sin cambio de texto) dice
 que el celular se usa para verificar la cuenta con un código por SMS.
 
 **Pantalla del código** (`views/phone/`, en el `AuthShell` con su conmutador es/en, celular y escritorio):

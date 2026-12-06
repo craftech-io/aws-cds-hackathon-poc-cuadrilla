@@ -1,7 +1,7 @@
 // The public path of SC-20 without a browser: the body it sends and how it reads what the edge and the Bff
 // answered (lib/public-signup.ts). The browser itself only runs against the deployed stage.
 import { describe, expect, it } from "vitest";
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { startAnswerOf, startBody } from "./public-signup";
 
 const QA = "success+qa-812-1-1@simulator.amazonses.com";
@@ -12,7 +12,7 @@ describe("SC-20's public signup.start [FL-104] [FL-113]", () => {
       email: QA,
       name: "Invitada QA",
       locale: "es-MX",
-      consents: { TERMS_PRIVACY: { accepted: true, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: true, textVersion: CONSENTS_VERSION } },
+      consents: { TERMS_PRIVACY: { accepted: true, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: true, textVersion: CONTACT.textVersion } },
       attribution: { utm: { utm_source: "qa" } },
     });
     expect(JSON.parse(startBody({ email: QA }))).not.toHaveProperty("attribution");

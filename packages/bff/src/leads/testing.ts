@@ -2,7 +2,7 @@
 // the `email-hash` subkey of a test master key, and a lead started and confirmed through the store
 // itself, so every fixture is a lead the real code could have written. Addresses are `@example.com`
 // or the mailbox simulator; notice recipients are `@craftech.io` fixtures, never a real mailbox.
-import { CONSENTS_VERSION, type ConsentAnswers } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, type ConsentAnswers, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { deriveSubkey } from "../lib/crypto";
 import { consentRecords } from "./consent";
 import { leadAbuseHash, leadEmailHash, leadOriginOf } from "./keys";
@@ -31,8 +31,9 @@ export const username = (n: number): string => `gst-01K6${String(n).padStart(22,
 /** `usr-g<ULID>` for the n-th console user of a test. */
 export const signupUserId = (n: number): string => `usr-g01K6${String(n).padStart(22, "0")}`;
 
-export function answers(contact: boolean, terms = true, version: string = CONSENTS_VERSION): ConsentAnswers {
-  return { TERMS_PRIVACY: { accepted: terms, textVersion: version }, CONTACT: { accepted: contact, textVersion: version } };
+/** Both answers with the versions in force, or both with `version` (a stale one). */
+export function answers(contact: boolean, terms = true, version?: string): ConsentAnswers {
+  return { TERMS_PRIVACY: { accepted: terms, textVersion: version ?? TERMS_PRIVACY.textVersion }, CONTACT: { accepted: contact, textVersion: version ?? CONTACT.textVersion } };
 }
 
 export interface LeadHarness {

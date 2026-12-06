@@ -1,6 +1,6 @@
 // The controller of the leads and the channel to exercise the data rights (ADR-0027): the facts the
 // privacy notice and the terms (packages/web/public/legal/) must state, in one place for their tests.
-// Nothing here is invented: no tax id, no street address. A change is a new `CONSENTS_VERSION`.
+// Nothing here is invented: no tax id, no street address. A change is a new `LEGAL_PAGES_VERSION`.
 
 export const PRIVACY_CONTROLLER = {
   name: "Craftech",

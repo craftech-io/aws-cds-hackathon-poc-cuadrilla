@@ -2,7 +2,7 @@
 // `Runtime` table, the `Leads` table, the kill switch), the test master key's subkeys, a fake DNS
 // resolver whose domains a test declares, a clock a test moves and deterministic ULIDs. Addresses are
 // `@correo-ficticio.mx`, `@gmail.com` or the mailbox simulator; IPs are from the documentation ranges.
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { MemoryTableClient } from "../connector/memory/table-client";
 import { MemoryLeadTable } from "../leads/memory-table";
 import { type LeadStore, createLeadStore } from "../leads/store";
@@ -127,7 +127,7 @@ export interface FormOptions {
 
 /** What the web sends for a start (never the password). */
 export function signupForm(options: FormOptions = {}): Record<string, unknown> {
-  const version = options.version ?? CONSENTS_VERSION;
+
   return {
     email: options.email ?? "ana.prueba@correo-ficticio.mx",
     phone: options.phone ?? "+52 55 0100 0001",
@@ -135,7 +135,7 @@ export function signupForm(options: FormOptions = {}): Record<string, unknown> {
     company: "Fibra de Prueba",
     jobTitle: "Coordinadora de campo",
     locale: options.locale ?? "es-MX",
-    consents: { TERMS_PRIVACY: { accepted: options.terms ?? true, textVersion: version }, CONTACT: { accepted: options.contact ?? false, textVersion: version } },
+    consents: { TERMS_PRIVACY: { accepted: options.terms ?? true, textVersion: options.version ?? TERMS_PRIVACY.textVersion }, CONTACT: { accepted: options.contact ?? false, textVersion: options.version ?? CONTACT.textVersion } },
     attribution: { utm: { utm_source: "linkedin", utm_campaign: "fibra-2026", utm_term: "bad value!" }, referrer: "https://example.org/some/path?q=1" },
     ...options.extra,
   };

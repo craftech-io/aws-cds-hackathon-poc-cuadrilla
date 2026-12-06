@@ -9,7 +9,7 @@
 import { type Page, expect, test } from "@playwright/test";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { SHOTS_DIR, onlyIn, projectContext, qaAddress, runTag } from "./support";
 
 interface StartAnswer {
@@ -23,7 +23,7 @@ async function start(page: Page, email: string): Promise<StartAnswer> {
   const input = {
     email,
     locale: "es-MX",
-    consents: { TERMS_PRIVACY: { accepted: true, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: false, textVersion: CONSENTS_VERSION } },
+    consents: { TERMS_PRIVACY: { accepted: true, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: false, textVersion: CONTACT.textVersion } },
   };
   return page.evaluate(async (body) => {
     const sdk = (window as unknown as { AwsWafIntegration?: { fetch: typeof fetch } }).AwsWafIntegration;

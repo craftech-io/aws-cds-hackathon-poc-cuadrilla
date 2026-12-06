@@ -40,12 +40,18 @@ export interface ConsentDefinition {
   readonly links: Readonly<Record<LegalLocale, readonly ConsentLink[]>>;
 }
 
-/** Version in force of both consents and of the legal pages. */
-export const CONSENTS_VERSION = "2026-11-27";
+/**
+ * Version in force of TERMS_PRIVACY, which is also the version of the two legal pages it accepts: a change
+ * of the terms or of the privacy notice is a new one. 2026-12-06: the privacy notice names HubSpot and the
+ * security logs of every request (14 days).
+ */
+export const LEGAL_PAGES_VERSION = "2026-12-06";
+/** Version in force of CONTACT: its text did not change with the legal pages of 2026-12-06. */
+export const CONTACT_VERSION = "2026-11-27";
 
 export const TERMS_PRIVACY: ConsentDefinition = {
   id: "TERMS_PRIVACY",
-  textVersion: CONSENTS_VERSION,
+  textVersion: LEGAL_PAGES_VERSION,
   required: true,
   text: {
     "es-MX":
@@ -66,7 +72,7 @@ export const TERMS_PRIVACY: ConsentDefinition = {
 
 export const CONTACT: ConsentDefinition = {
   id: "CONTACT",
-  textVersion: CONSENTS_VERSION,
+  textVersion: CONTACT_VERSION,
   required: false,
   text: {
     "es-MX": "Acepto que Craftech me contacte por esta solución.",

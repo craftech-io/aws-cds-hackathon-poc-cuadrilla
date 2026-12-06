@@ -9,7 +9,7 @@
 // `origin QA` by the server's own rule (its notice is suppressed) and the QA seam may confirm them. The
 // browser is Playwright's Chromium; CI installs it in the scenarios workflow (never on a laptop). Nothing
 // here prints the ticket.
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { QA_ADDRESS_PATTERN } from "../../../packages/bff/src/leads/keys";
 
 export interface StartForm {
@@ -47,7 +47,7 @@ export function startBody(form: StartForm): string {
     email,
     name: form.name ?? "Invitada QA",
     locale: form.locale ?? "es-MX",
-    consents: { TERMS_PRIVACY: { accepted: form.termsAccepted ?? true, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: form.contactAccepted ?? false, textVersion: CONSENTS_VERSION } },
+    consents: { TERMS_PRIVACY: { accepted: form.termsAccepted ?? true, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: form.contactAccepted ?? false, textVersion: CONTACT.textVersion } },
     ...(form.utm === undefined ? {} : { attribution: { utm: form.utm } }),
   });
 }
