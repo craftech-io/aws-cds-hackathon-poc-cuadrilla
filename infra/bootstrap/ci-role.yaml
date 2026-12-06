@@ -281,9 +281,7 @@ Resources:
           - Sid: WebAclReadsOfThisApp
             Effect: Allow
             Action: wafv2:GetWebACL
-            Resource:
-              - !Sub "arn:${AWS::Partition}:wafv2:${Region}:${AWS::AccountId}:global/webacl/${AppName}-*"
-              - !Sub "arn:${AWS::Partition}:wafv2:${Region}:${AWS::AccountId}:regional/webacl/${AppName}-*"
+            Resource: !Sub "arn:${AWS::Partition}:wafv2:${Region}:${AWS::AccountId}:regional/webacl/${AppName}-*"
           - Sid: PoolWebAclLookup
             Effect: Allow
             Action:
@@ -292,10 +290,14 @@ Resources:
             Resource:
               - !Sub "arn:${AWS::Partition}:wafv2:${Region}:${AWS::AccountId}:regional/webacl/*/*"
               - !Sub "arn:${AWS::Partition}:cognito-idp:${Region}:${AWS::AccountId}:userpool/*"
-          - Sid: InvokeAccountDeletionByName
+          - Sid: NamedTargets
             Effect: Allow
-            Action: lambda:InvokeFunction
-            Resource: !Sub "arn:${AWS::Partition}:lambda:${Region}:${AWS::AccountId}:function:${AppName}-${DeployStage}-guest-account-deletion"
+            Action:
+              - lambda:InvokeFunction
+              - events:PutEvents
+            Resource:
+              - !Sub "arn:${AWS::Partition}:lambda:${Region}:${AWS::AccountId}:function:${AppName}-${DeployStage}-guest-account-deletion"
+              - !Sub "arn:${AWS::Partition}:events:${Region}:${AWS::AccountId}:event-bus/demos-leads"
           - Sid: PassRolesToScheduler
             Effect: Allow
             Action: iam:PassRole

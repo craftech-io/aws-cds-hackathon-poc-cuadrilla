@@ -3,9 +3,11 @@
 //
 //   pending → CONFIRMED   the other pending and retired users out of Cognito (they could never confirm:
 //                         the email is already the alias of the confirmed account), then `pendingUsernames`
-//                         emptied; no notice yet (ADR-0029)
+//                         emptied; no notice yet (ADR-0029); `lead.registrado` on the shared bus (ADR-0031)
 //   phone verified        the notice to Craftech (leads/notify.ts, at most once), with the verified phone:
-//                         an account that never verifies its phone never reaches Craftech
+//                         an account that never verifies its phone never reaches Craftech; with the notice,
+//                         `lead.verificado` on the shared bus (ADR-0031)
+// The events are best effort (leads/events.ts): a failed publication is a log line, never a retry.
 //   pending lead by TTL   each pending and retired user out of Cognito, `LEAD_EXPIRED`
 //   confirmed lead by TTL `GuestAccountDeletion` with the `userId` of the old image (user, row,
 //                         `GUESTACCOUNT#` and current world, not only the user), `LEAD_EXPIRED`
@@ -18,6 +20,7 @@ import type { CognitoUsers } from "./cognito-users";
 import type { DeletionRequestInput } from "./deletion";
 import { hashPrefix } from "./keys";
 import { type Lead, SIGNUP_USERNAME_PATTERN, emailHashOfPartition } from "./model";
+import { type LeadEventPublisher, publishLeadEvent, registeredEvent, verifiedEvent } from "./events";
 import { type NotifyDeps, type NotifyResult, notifyConfirmedLead } from "./notify";
 import { classifyRecord } from "./stream-records";
 
@@ -28,6 +31,8 @@ export interface LeadStreamDeps extends NotifyDeps {
   readonly cognito: CognitoUsers;
   /** Asynchronous invocation of `GuestAccountDeletion`. */
   readonly invokeDeletion: (request: DeletionRequestInput) => Promise<void>;
+  /** The shared bus of the lead events (`demos-leads`). */
+  readonly leadEvents: LeadEventPublisher;
 }
 
 async function deleteUsers(deps: LeadStreamDeps, usernames: readonly string[]): Promise<number> {
@@ -48,13 +53,16 @@ async function onConfirmed(deps: LeadStreamDeps, lead: Lead): Promise<void> {
   const emailHash = emailHashOfPartition(lead.PK);
   const deleted = await deleteUsers(deps, otherUsers(lead));
   await deps.store.setPendingUsernames(emailHash, [], deps.now());
-  deps.log.info("lead.confirmed.handled", { leadId: lead.leadId, emailHashPrefix: hashPrefix(emailHash), pendingUsersDeleted: deleted });
+  const event = await publishLeadEvent(deps.leadEvents, deps.log, registeredEvent(lead, deps.now()), "lead.registrado");
+  deps.log.info("lead.confirmed.handled", { leadId: lead.leadId, emailHashPrefix: hashPrefix(emailHash), pendingUsersDeleted: deleted, leadEvent: event });
 }
 
 async function onPhoneVerified(deps: LeadStreamDeps, lead: Lead): Promise<NotifyResult> {
   const emailHash = emailHashOfPartition(lead.PK);
   const result = await notifyConfirmedLead(deps, emailHash);
-  deps.log.info("lead.phone_verified.handled", { leadId: lead.leadId, emailHashPrefix: hashPrefix(emailHash), notice: result });
+  // Once, with the notice: a retry of the stream after it was sent finds ALREADY_NOTIFIED.
+  const event = result === "SENT" ? await publishLeadEvent(deps.leadEvents, deps.log, verifiedEvent(lead, deps.now()), "lead.verificado") : undefined;
+  deps.log.info("lead.phone_verified.handled", { leadId: lead.leadId, emailHashPrefix: hashPrefix(emailHash), notice: result, ...(event === undefined ? {} : { leadEvent: event }) });
   return result;
 }
 

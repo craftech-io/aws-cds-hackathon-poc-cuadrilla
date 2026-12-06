@@ -44,6 +44,8 @@ export const CLIENT_TIMEOUTS = {
   /** SMS codes (phone/sms.ts): one attempt only, a retry could deliver a second code. */
   sms: { requestTimeoutMs: 5_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 1 },
   eventBridge: { requestTimeoutMs: 5_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 3 },
+  // The shared bus `demos-leads` (leads/events.ts): best effort, a retry could duplicate the event.
+  leadEvents: { requestTimeoutMs: 2_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 1 },
   lambda: { requestTimeoutMs: 35_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 2 },
   cognito: { requestTimeoutMs: 5_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 3 },
   cloudwatch: { requestTimeoutMs: 5_000, connectionTimeoutMs: CONNECT_MS, maxAttempts: 3 },
