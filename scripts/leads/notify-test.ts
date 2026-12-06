@@ -6,7 +6,7 @@
 // message id and how many mailboxes received it, never an address.
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT } from "@cuadrilla/shared/legal/consents";
 import type { LeadNoticeInput } from "../../packages/bff/src/copy/lead-notify";
 import { assertOperatorMachine } from "./operator-only";
 
@@ -20,7 +20,7 @@ export function testNoticeInput(now: Date): LeadNoticeInput {
     jobTitle: "Cargo ficticio",
     locale: "es-MX",
     contactAccepted: true,
-    contactVersion: CONSENTS_VERSION,
+    contactVersion: CONTACT.textVersion,
     origin: "WEB",
     utm: { source: "prueba", medium: "operador" },
     signupAt: now.toISOString(),

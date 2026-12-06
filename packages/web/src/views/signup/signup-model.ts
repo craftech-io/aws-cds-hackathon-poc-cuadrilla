@@ -10,7 +10,7 @@
 // (a start is never spent on a password Cognito would refuse); it goes from here to Cognito only, and
 // it stays in this machine's state (memory) just until the automatic sign-in, never in storage. A
 // `SignUp` that failed after the start (a network error) is retried with the same ticket while it lives.
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import type { LegalLocale } from "@cuadrilla/shared/legal/consents";
 import { hasOuterSpaces, looksLikeEmail, missingPasswordRules, normalizeTotpCode } from "../../lib/auth/credentials";
 import { CognitoError } from "../../lib/auth/cognito";
@@ -142,7 +142,7 @@ export function startInputOf(form: SignupFormValues, locale: LegalLocale, attrib
     ...(company === undefined ? {} : { company }),
     ...(jobTitle === undefined ? {} : { jobTitle }),
     locale,
-    consents: { TERMS_PRIVACY: { accepted: form.terms, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: form.contact, textVersion: CONSENTS_VERSION } },
+    consents: { TERMS_PRIVACY: { accepted: form.terms, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: form.contact, textVersion: CONTACT.textVersion } },
     ...(attribution === undefined ? {} : { attribution }),
   };
 }

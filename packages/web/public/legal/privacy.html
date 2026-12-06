@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="legal-version" content="2026-11-27">
+<meta name="legal-version" content="2026-12-06">
 <title>Aviso de privacidad · Cuadrilla</title>
 <meta name="description" content="Aviso de privacidad de la demo de Cuadrilla, de Craftech: qué datos se tratan, dónde, para qué, cuánto tiempo y cómo ejercer tus derechos.">
 <style>
@@ -52,9 +52,9 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 </header>
 <main id="contenido">
 
-<article id="es" lang="es-MX" data-legal-version="2026-11-27">
+<article id="es" lang="es-MX" data-legal-version="2026-12-06">
 <h1>Aviso de privacidad</h1>
-<p class="muted">Versión 2026-11-27 · Última actualización: 27 de noviembre de 2026</p>
+<p class="muted">Versión 2026-12-06 · Última actualización: 6 de diciembre de 2026</p>
 
 <div class="notice"><strong>Demo con datos sintéticos.</strong> Cuadrilla es un producto de Craftech que puedes probar con tu propia cuenta. El manual, las políticas, las órdenes, los instaladores y los clientes de la demo son inventados. Lo que sí es real son los datos de tu cuenta y lo que tú escribes, grabas o subes en la demo; este aviso explica qué hacemos con ellos.</div>
 
@@ -69,8 +69,9 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <li><strong>Tus consentimientos</strong>: el de términos y privacidad y, si lo das, el de contacto, cada uno con su fecha y la versión del texto que aceptaste.</li>
 <li><strong>Cómo llegaste</strong>: las etiquetas de campaña (UTM) del enlace por el que entraste y el sitio de referencia (solo su dirección principal, nunca la página completa).</li>
 <li><strong>Fechas</strong> de tu alta y de tu último ingreso.</li>
-<li><strong>Tu dirección IP</strong>: la procesa AWS WAF para proteger el alta contra el abuso; la aplicación solo guarda una huella cifrada (hash) de tu IP, durante 48 horas, para limitar la cantidad de altas.</li>
-<li><strong>La cookie <code>aws-waf-token</code></strong>, que pone AWS WAF para comprobar en silencio que el alta la hace un navegador (su script guarda además la hora de la última renovación en el almacenamiento local, <code>localStorage</code>), y el <strong>almacenamiento de sesión (<code>sessionStorage</code>) de tu navegador</strong>, donde la página guarda las etiquetas de campaña y el sitio de referencia hasta que te das de alta.</li>
+<li><strong>Tu dirección IP</strong>: la procesa AWS WAF para proteger el servicio contra el abuso y queda en los registros técnicos de seguridad del punto siguiente. Además, para limitar la cantidad de altas y de códigos por SMS, guardamos una huella cifrada (hash) de tu IP durante 48 horas.</li>
+<li><strong>Registros técnicos de seguridad</strong>: para proteger el servicio guardamos durante 14 días un registro técnico de cada pedido: tu dirección IP, tu navegador, la página o función pedida, el resultado y la fecha. Los usamos solo para seguridad, prevención de abuso y diagnóstico; no los compartimos con terceros salvo obligación legal.</li>
+<li>El <strong>almacenamiento de sesión (<code>sessionStorage</code>) de tu navegador</strong>, donde la página guarda las etiquetas de campaña y el sitio de referencia hasta que te das de alta.</li>
 <li><strong>El contenido que creas en la demo</strong>: los mensajes que escribes, las <strong>notas de voz que grabas con tu micrófono (llevan tu voz real)</strong>, las fotos que subes y las actas que resultan de ellos. Antes de guardarse, los textos y las transcripciones se enmascaran (identificaciones, cuentas bancarias, tarjetas y teléfonos).</li>
 <li>Si ligas tu propio teléfono a tu mundo de prueba con un código de alta por WhatsApp, cuando esa opción esté disponible: tu número y los mensajes que envíes desde él.</li>
 </ul>
@@ -83,6 +84,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <li><strong>Amazon Transcribe</strong> convierte tus notas de voz en texto.</li>
 <li>Si ligas tu teléfono por WhatsApp, AWS End User Messaging y WhatsApp transportan esos mensajes.</li>
 <li>La <strong>casilla de Craftech</strong> que recibe un aviso con tus datos de contacto cada vez que se confirma un alta.</li>
+<li><strong>HubSpot</strong>, el sistema de contactos comerciales de Craftech: solo si aceptaste que Craftech te contacte, tus datos de registro (nombre, email, empresa, cargo y, cuando lo verificas, tu celular) se cargan ahí para que el equipo comercial pueda contactarte. Si la cuenta se bloquea por mal uso, se quitan de ese sistema.</li>
 </ul>
 
 <h3 id="es-transferencia">4. Transferencia internacional</h3>
@@ -92,8 +94,8 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <h3 id="es-finalidades">5. Finalidades y base legal</h3>
 <ul>
 <li>Darte acceso a la demo y operar tu mundo de prueba sintético.</li>
-<li>Proteger el servicio contra el abuso (límites de altas y de uso).</li>
-<li>Solo si aceptaste la casilla de contacto: que Craftech te contacte por esta solución.</li>
+<li>Proteger el servicio contra el abuso (límites de altas y de uso, registros técnicos de seguridad).</li>
+<li>Solo si aceptaste la casilla de contacto: que Craftech te contacte por esta solución, con tus datos de registro en su sistema de contactos comerciales (HubSpot).</li>
 </ul>
 <p><strong>Base legal</strong>: tu consentimiento. La casilla de términos y privacidad, obligatoria, cubre el tratamiento para las dos primeras finalidades y la transferencia del punto 4; la casilla de contacto, opcional, cubre la tercera.</p>
 
@@ -107,7 +109,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <tr><td>Memoria del agente de tu mundo</td><td>Hasta 30 días</td></tr>
 <tr><td>Contadores del alta, con tu IP y tu email en hash</td><td>48 horas</td></tr>
 <tr><td>Código por SMS (solo su huella) y contadores de SMS, con tu celular y tu IP en hash</td><td>10 minutos el código; 48 horas los contadores</td></tr>
-<tr><td>Registros técnicos, enmascarados</td><td>30 días</td></tr>
+<tr><td>Registros técnicos, enmascarados, y registros técnicos de seguridad de cada pedido (IP, navegador, página o función pedida, resultado y fecha)</td><td>14 días</td></tr>
 <tr><td>Bitácora de altas y bajas, sin datos que te identifiquen</td><td>24 meses</td></tr>
 </tbody>
 </table></div>
@@ -130,9 +132,9 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <p class="muted">Si este aviso cambia, publicamos una versión nueva en esta misma dirección, con su fecha, y te pedimos aceptarla de nuevo en el alta. Ver también los <a href="/legal/terms.html">términos</a>.</p>
 </article>
 
-<article id="en" lang="en" data-legal-version="2026-11-27">
+<article id="en" lang="en" data-legal-version="2026-12-06">
 <h2>Privacy notice</h2>
-<p class="muted">Version 2026-11-27 · Last updated: November 27, 2026</p>
+<p class="muted">Version 2026-12-06 · Last updated: December 6, 2026</p>
 
 <div class="notice"><strong>A demo with synthetic data.</strong> Cuadrilla is a Craftech product you can try with your own account. The demo's manual, policies, work orders, installers and customers are made up. What is real is your account's data and what you type, record or upload in the demo; this notice explains what we do with it.</div>
 
@@ -147,8 +149,9 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <li><strong>Your consents</strong>: the terms and privacy one and, if you give it, the contact one, each with its date and the version of the text you accepted.</li>
 <li><strong>How you arrived</strong>: the campaign tags (UTM) of the link you came through and the referring site (only its main address, never the full page).</li>
 <li><strong>Dates</strong> of your sign-up and your last sign-in.</li>
-<li><strong>Your IP address</strong>: AWS WAF processes it to protect the sign-up against abuse; the application only stores an encrypted fingerprint (hash) of your IP, for 48 hours, to limit the number of sign-ups.</li>
-<li><strong>The <code>aws-waf-token</code> cookie</strong>, set by AWS WAF to silently check that a browser is signing up (its script also keeps the time of the last refresh in local storage, <code>localStorage</code>), and your <strong>browser's session storage (<code>sessionStorage</code>)</strong>, where the page keeps the campaign tags and the referring site until you sign up.</li>
+<li><strong>Your IP address</strong>: AWS WAF processes it to protect the service against abuse, and it is kept in the technical security logs of the next point. We also keep an encrypted fingerprint (hash) of your IP for 48 hours to limit the number of sign-ups and SMS codes.</li>
+<li><strong>Technical security logs</strong>: to protect the service we keep, for 14 days, a technical record of each request: your IP address, your browser, the page or function requested, the result and the date. We use them only for security, abuse prevention and troubleshooting; we do not share them with third parties unless the law requires it.</li>
+<li>Your <strong>browser's session storage (<code>sessionStorage</code>)</strong>, where the page keeps the campaign tags and the referring site until you sign up.</li>
 <li><strong>The content you create in the demo</strong>: the messages you type, the <strong>voice notes you record with your microphone (they carry your real voice)</strong>, the photos you upload and the certificates that come out of them. Before they are stored, texts and transcripts are masked (ID numbers, bank accounts, cards and phone numbers).</li>
 <li>If you link your own phone to your test world with a WhatsApp sign-up code, once that option is available: your number and the messages you send from it.</li>
 </ul>
@@ -161,6 +164,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <li><strong>Amazon Transcribe</strong> turns your voice notes into text.</li>
 <li>If you link your phone through WhatsApp, AWS End User Messaging and WhatsApp carry those messages.</li>
 <li>The <strong>Craftech mailbox</strong> that receives a notice with your contact details each time a sign-up is confirmed.</li>
+<li><strong>HubSpot</strong>, Craftech's sales contact system: only if you agreed that Craftech may contact you, your sign-up details (name, email, company, job title and, once you verify it, your mobile phone) are loaded there so the sales team can contact you. If the account is blocked for misuse, they are removed from that system.</li>
 </ul>
 
 <h3 id="en-transfer">4. International transfer</h3>
@@ -170,8 +174,8 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <h3 id="en-purposes">5. Purposes and legal basis</h3>
 <ul>
 <li>To give you access to the demo and run your synthetic test world.</li>
-<li>To protect the service against abuse (sign-up and usage limits).</li>
-<li>Only if you checked the contact box: for Craftech to contact you about this solution.</li>
+<li>To protect the service against abuse (sign-up and usage limits, technical security logs).</li>
+<li>Only if you checked the contact box: for Craftech to contact you about this solution, with your sign-up details in its sales contact system (HubSpot).</li>
 </ul>
 <p><strong>Legal basis</strong>: your consent. The terms and privacy box, which is required, covers the processing for the first two purposes and the transfer in point 4; the contact box, which is optional, covers the third.</p>
 
@@ -185,7 +189,7 @@ footer a{display:inline-block;min-height:44px;line-height:44px}
 <tr><td>The agent's memory of your world</td><td>Up to 30 days</td></tr>
 <tr><td>Sign-up counters, with your IP and email hashed</td><td>48 hours</td></tr>
 <tr><td>SMS code (only its digest) and SMS counters, with your phone and IP hashed</td><td>10 minutes the code; 48 hours the counters</td></tr>
-<tr><td>Technical logs, masked</td><td>30 days</td></tr>
+<tr><td>Technical logs, masked, and the technical security logs of each request (IP, browser, page or function requested, result and date)</td><td>14 days</td></tr>
 <tr><td>Log of sign-ups and deletions, with nothing that identifies you</td><td>24 months</td></tr>
 </tbody>
 </table></div>

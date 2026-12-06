@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { CONSENTS_VERSION } from "@cuadrilla/shared/legal/consents";
+import { CONTACT, TERMS_PRIVACY } from "@cuadrilla/shared/legal/consents";
 import { principalFromIdToken } from "../../lib/auth-claims";
 import { flowDeps } from "../../lib/auth/deps";
 import { INITIAL_STATE, advance } from "../../lib/auth/flow";
@@ -102,7 +102,7 @@ describe("the sign-up form [FL-104] [FL-115]", () => {
         name: "Ana Prueba",
         jobTitle: "Coordinadora",
         locale: "es-MX",
-        consents: { TERMS_PRIVACY: { accepted: true, textVersion: CONSENTS_VERSION }, CONTACT: { accepted: false, textVersion: CONSENTS_VERSION } },
+        consents: { TERMS_PRIVACY: { accepted: true, textVersion: TERMS_PRIVACY.textVersion }, CONTACT: { accepted: false, textVersion: CONTACT.textVersion } },
         attribution: { utm: { utm_source: "linkedin" }, referrer: "https://example.org" },
       },
     ]);

@@ -42,4 +42,4 @@ No se publica nada (`leads/events.ts` `leadEventExclusion`) para: personal e inv
 ## Consecuencias
 
 - Antes de desplegar: el bus `demos-leads` tiene que existir (lo crea `craftech/demos`); sin él, las publicaciones fallan y quedan como líneas `LeadEventNotPublished` (el alta sigue).
-- El aviso de privacidad (versión `2026-11-27`) no nombra a HubSpot entre los encargados: los datos de contacto de los leads con consentimiento van a HubSpot. Hace falta una versión nueva del aviso con la validación legal de P-06 (`docs/pending.md` P-11).
+- (Resuelto el 2026-12-06: el aviso versión `2026-12-06` nombra a HubSpot.) El aviso de privacidad (versión `2026-11-27`) no nombraba a HubSpot entre los encargados: los datos de contacto de los leads con consentimiento van a HubSpot. Hace falta una versión nueva del aviso con la validación legal de P-06 (`docs/pending.md` P-11).

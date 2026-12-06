@@ -22,7 +22,7 @@ Decisión del dueño del 2026-11-27, común a las demos de la cuenta Demos (espe
 - `sub`: el del id token que `createContext` ya verificó (`noteAccessSub`); nada decodifica un token para el registro.
 - Nunca cuerpo, query, token, `authorization`, email ni teléfono; ruta (≤ 120) y agente (≤ 80) sin caracteres de control ni saltos de línea, y el agente pasa además por el enmascarador de `lib/log.ts`.
 - La única entrada HTTP pública es el `Bff`. Las Function URL de los mocks son `authorization: "iam"` y no escriben la línea.
-- **La IP queda en claro** en esa línea, como pide la especificación, durante los 14 días del grupo. El aviso de privacidad (versión `2026-11-27`) dice que la aplicación solo guarda una huella de la IP por 48 horas y que los registros técnicos enmascarados duran 30 días: hay que actualizarlo (versión nueva y validación legal, `docs/pending.md` P-06) antes de publicar este cambio. Ninguna otra línea lleva la IP.
+- **La IP queda en claro** en esa línea, como pide la especificación, durante los 14 días del grupo (el aviso de privacidad lo dice desde su versión `2026-12-06`). El aviso de privacidad (versión `2026-11-27`) dice que la aplicación solo guarda una huella de la IP por 48 horas y que los registros técnicos enmascarados duran 30 días: hay que actualizarlo (versión nueva y validación legal, `docs/pending.md` P-06) antes de publicar este cambio. Ninguna otra línea lleva la IP.
 
 ### 3. Decisiones de seguridad con nombre
 

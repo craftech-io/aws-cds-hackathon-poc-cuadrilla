@@ -20,8 +20,8 @@ const PRIVACY_POINTS: Readonly<Record<Language, readonly string[]>> = {
 
 /** What each language's notice must say (ADR-0026 points 1-9, with the controller data of ADR-0027). */
 const PRIVACY_FACTS: Readonly<Record<Language, readonly string[]>> = {
-  es: ["Craftech", PRIVACY_CONTROLLER.seat["es-MX"], PRIVACY_CONTROLLER.mailbox, "Base legal", "lo que ocurra primero", CONTROL_BODY_LEGEND_ES, "aws-waf-token", "sessionStorage", "48 horas", "voz real", "us-east-1", "inferencia global", "Amazon Transcribe", "artículo 12 de la Ley 25.326", "7 días", "24 meses", "9 días", "30 días", "10 días corridos", "5 días hábiles", "sin borrar tu cuenta", "Agencia de Acceso a la Información Pública", "sintéticos"],
-  en: ["Craftech", PRIVACY_CONTROLLER.seat.en, PRIVACY_CONTROLLER.mailbox, "Legal basis", "whichever comes first", "Law No. 25,326", "aws-waf-token", "sessionStorage", "48 hours", "real voice", "us-east-1", "global inference", "Amazon Transcribe", "article 12", "7 days", "24 months", "9 days", "30 days", "10 calendar days", "5 business days", "without deleting your account", "Agencia de Acceso a la Información Pública", "synthetic"],
+  es: ["Craftech", PRIVACY_CONTROLLER.seat["es-MX"], PRIVACY_CONTROLLER.mailbox, "Base legal", "lo que ocurra primero", CONTROL_BODY_LEGEND_ES, "HubSpot", "14 días", "sessionStorage", "48 horas", "voz real", "us-east-1", "inferencia global", "Amazon Transcribe", "artículo 12 de la Ley 25.326", "7 días", "24 meses", "9 días", "30 días", "10 días corridos", "5 días hábiles", "sin borrar tu cuenta", "Agencia de Acceso a la Información Pública", "sintéticos"],
+  en: ["Craftech", PRIVACY_CONTROLLER.seat.en, PRIVACY_CONTROLLER.mailbox, "Legal basis", "whichever comes first", "Law No. 25,326", "HubSpot", "14 days", "sessionStorage", "48 hours", "real voice", "us-east-1", "global inference", "Amazon Transcribe", "article 12", "7 days", "24 months", "9 days", "30 days", "10 calendar days", "5 business days", "without deleting your account", "Agencia de Acceso a la Información Pública", "synthetic"],
 };
 
 const LINK_NAME: Readonly<Record<Language, string>> = { es: "Español", en: "English" };
