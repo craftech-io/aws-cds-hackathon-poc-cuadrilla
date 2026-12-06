@@ -1,4 +1,4 @@
-# Catálogo de flujos (FL-001 a FL-127)
+# Catálogo de flujos (FL-001 a FL-128)
 
 Ciento veinticinco flujos: caminos felices, alternativas, controles de seguridad y flujos de consola. Cada flujo es una unidad de prueba: su fila en la matriz de trazabilidad de `docs/test-plan.md` §2.2 lista las pruebas que lo prueban y `npm run flows:check` falla si un flujo no tiene fila o si una prueba citada no existe o no lleva su etiqueta.
 
@@ -930,4 +930,11 @@ Decisiones en ADR-0023 a ADR-0026; UX en `docs/landing-spec.md` §7. Los pasos `
 - Estado esperado: una línea de acceso por pedido con los ocho campos; ninguna con cuerpo, query, token, `authorization`, email ni teléfono; ruta (≤ 120) y agente (≤ 80) sin caracteres de control; una decisión de seguridad se encuentra por su `metric` sin leer el mensaje; el registro nunca cambia la respuesta.
 - Reglas: ADR-0030.
 - Prueba: U `routers/access-log.test.ts`, `routers/security-decisions.test.ts`, `routers/isolation.test.ts`, `routers/signup.test.ts`, `infra/logs-only.test.ts`. Notas: Los registros de la cuenta (borde, SMS, modelos) son de `craftech/demos`; la guía para leerlos es `craftech/seguridad-demos/observabilidad.md` del repo `labs`.
+
+### FL-128 · Eventos de leads al circuito compartido
+- Actores: visitante, operador · Canal: stream de `Leads`, script · Disparador: un lead pasa a `CONFIRMED`; su cuenta verifica el celular y sale el aviso; el operador bloquea o desbloquea una cuenta con `console:block`.
+- Pasos: 1) `LeadStream` publica `lead.registrado` al bus `demos-leads` con el formulario, el idioma, el consentimiento de contacto y la atribución. 2) Con el aviso del celular verificado (`SENT`), publica `lead.verificado` con el teléfono. 3) `console:block` publica `cuenta.bloqueada` o `cuenta.desbloqueada` después del bloqueo. 4) Ninguno para personal, `guest-NN`, automatización, `@craftech.io`, el simulador de SES o un lead sin consentimiento de contacto.
+- Estado esperado: un evento por momento, con el contrato de la versión 1; una falla al publicar deja `LeadEventNotPublished` y el alta, el aviso o el bloqueo siguen; ningún registro con el correo ni el teléfono.
+- Reglas: ADR-0031.
+- Prueba: U `leads/events.test.ts`, `handlers/lead-stream.test.ts`, `scripts/console/block.test.ts`. Notas: El cliente de EventBridge es un doble; el bus y su consumidor son de `craftech/demos`.
 

@@ -320,7 +320,9 @@ Operator scripts: `npm run seed:load`, `npm run ops:kill` (runtime cut), and the
 Blocking an account (abuse, a leaked password): `npm run console:block` marks the account as blocked on
 the server (every request of its sessions, the SMS code included, is refused at once and no SMS is
 sent), disables the Cognito user, signs it out everywhere and deletes its passed SMS sessions. The
-unblock takes the mark away and enables the user, who then signs in and passes a new code. One account
+unblock takes the mark away and enables the user, who then signs in and passes a new code. Both put
+`cuenta.bloqueada` or `cuenta.desbloqueada` on the account's shared lead bus `demos-leads` (best effort;
+the confirmed and verified leads go there from `LeadStream`, ADR-0031), except for excluded accounts. One account
 at a time, with the operator's profile, never from CI:
 
 ```sh
