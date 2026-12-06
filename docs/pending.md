@@ -154,3 +154,11 @@ Antes de fusionar el cambio de ADR-0030:
 3. **Aviso de privacidad**: la línea de acceso guarda la IP en claro 14 días; el aviso (versión `2026-11-27`) dice que solo se guarda una huella de la IP por 48 horas y que los registros técnicos duran 30 días. Hace falta una versión nueva del aviso y de los términos (`packages/shared/src/legal/consents.ts`, `packages/web/public/legal/*.html`) con la validación legal de P-06.
 4. **Después del deploy**: `aws --profile craftech-demos logs put-retention-policy --log-group-name /aws/bedrock-agentcore/runtimes/<runtimeId>-DEFAULT --retention-in-days 14` (`docs/architecture.md` §17 ítem 15).
 
+## 11. Eventos de leads al circuito compartido (P-11)
+
+Antes de fusionar el cambio de ADR-0031:
+
+1. **Bootstrap.** En `infra/bootstrap/ci-role.yaml`, techo de permisos (`DeployBoundary`): `WebAclReadsOfThisApp` queda solo con la ACL regional del app y la sentencia `InvokeAccountDeletionByName` pasa a llamarse `NamedTargets`, con `lambda:InvokeFunction` y `events:PutEvents` sobre la función de borrado y el bus `arn:aws:events:us-east-1:<cuenta>:event-bus/demos-leads`. El operador lo aplica con el comando de `infra/bootstrap/README.md` ("Apply").
+2. **El bus existe**: `aws --profile craftech-demos events describe-event-bus --name demos-leads` (lo crea `craftech/demos`). Sin él las publicaciones fallan (líneas `LeadEventNotPublished`) y el alta sigue.
+3. **Aviso de privacidad**: HubSpot pasa a recibir los datos de contacto de los leads con consentimiento; el aviso (versión `2026-11-27`) no lo nombra entre los encargados. Versión nueva con la validación legal de P-06.
+

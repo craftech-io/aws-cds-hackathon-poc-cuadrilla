@@ -192,6 +192,12 @@ export const SIGNUP_CAPABILITIES = {
 
 export type SignupCapability = keyof typeof SIGNUP_CAPABILITIES;
 
+/**
+ * The account's shared bus of the lead events (ADR-0031): created and read by craftech/demos, never by this
+ * app; `LeadStream` only puts events on it (packages/bff/src/leads/events.ts names the same bus).
+ */
+export const LEAD_EVENTS_BUS_ARN = `arn:aws:events:${REGION}:${ACCOUNT_ID}:event-bus/demos-leads`;
+
 /** The resource WAF evaluates `GetWebACLForResource` against, whatever the regional resource asked about. */
 const WEB_ACL_LOOKUP = `arn:aws:wafv2:${REGION}:${ACCOUNT_ID}:regional/webacl/*/*`;
 
@@ -251,7 +257,8 @@ export const SIGNUP_ROLES = {
   // PDFs of the world's historical certificates (worlds/certificates.ts).
   GuestWorlds: { capabilities: ["WORLDS", "WORLD_DATA"], grants: [g(["s3:PutObject"], ["{Evidence}/guest/*/certificates/*"])] },
   // Notifies Craftech, deletes the pending users of a confirmed or expired lead, sweeps UNCONFIRMED
-  // users daily and hands an expired confirmed lead to the deletion.
+  // users daily, hands an expired confirmed lead to the deletion and puts the lead events on the
+  // account's shared bus (`lead.registrado`, `lead.verificado`; ADR-0031).
   LeadStream: {
     capabilities: ["LEADS_WRITE", "SEND_LEAD_NOTIFY"],
     grants: [
@@ -259,6 +266,7 @@ export const SIGNUP_ROLES = {
       g(["cognito-idp:AdminDeleteUser", "cognito-idp:ListUsers"], ["{UserPool}"]),
       g(["lambda:InvokeFunction"], ["{GuestAccountDeletion}"]),
       g(["sqs:SendMessage"], ["{LeadStreamDlq}"]),
+      g(["events:PutEvents"], [LEAD_EVENTS_BUS_ARN]),
     ],
   },
   // Works with the `gst-*` user stored in the row or the lead, never a listing (no ListUsers).

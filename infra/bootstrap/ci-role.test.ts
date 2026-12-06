@@ -333,16 +333,21 @@ describe("own sign-up, leads and AWS WAF (ADR-0025, ADR-0026) [FL-114]", () => {
     expect(destinations).not.toContain('Resource: "*"');
   });
 
-  it("lets app roles read only the app's web ACLs and invoke the account deletion by its name", () => {
+  it("lets app roles read only the app's pool web ACL, invoke the account deletion by its name and put events only on the shared lead bus", () => {
     const reads = block(boundary, "Sid: WebAclReadsOfThisApp", "- Sid:");
     expect(reads).toMatch(/Action: wafv2:GetWebACL\n/);
-    for (const arn of WEB_ACLS) expect(reads).toContain(arn);
+    // The Router's ACL is the account's shared one (ADR-0030): app roles never read an edge ACL.
+    expect([reads.includes('regional/webacl/${AppName}-*"'), reads.includes("global/webacl")]).toEqual([true, false]);
     // WAF authorizes the pool's lookup on `regional/webacl/*/*` and on the pool without its tags
     // (TaggedAppResources never matches it); the QaDriver's own policy names the app's pool.
     const lookup = block(boundary, "Sid: PoolWebAclLookup", "- Sid:");
     expect([...lookup.matchAll(/- ([a-z0-9-]+:\w+)$/gm)].map((match) => match[1])).toEqual(["wafv2:GetWebACLForResource", "cognito-idp:GetWebACLForResource"]);
     for (const arn of ['wafv2:${Region}:${AWS::AccountId}:regional/webacl/*/*"', 'cognito-idp:${Region}:${AWS::AccountId}:userpool/*"']) expect(lookup).toContain(arn);
-    expect(block(boundary, "Sid: InvokeAccountDeletionByName", "- Sid:")).toContain("function:${AppName}-${DeployStage}-guest-account-deletion");
+    const named = block(boundary, "Sid: NamedTargets", "- Sid:"); // one statement for both: the boundary's 6,144 characters
+    expect([...named.matchAll(/- ([a-z0-9-]+:\w+)$/gm)].map((match) => match[1])).toEqual(["lambda:InvokeFunction", "events:PutEvents"]);
+    expect(named).toContain("function:${AppName}-${DeployStage}-guest-account-deletion");
+    expect(named).toContain('events:${Region}:${AWS::AccountId}:event-bus/demos-leads"');
+    expect(boundary.match(/event-bus\/demos-leads/g)).toHaveLength(1);
   });
 
   it("creates the origin request policy of /api/* and lets the deploy role only read it", () => {

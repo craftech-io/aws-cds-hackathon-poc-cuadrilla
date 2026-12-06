@@ -5,6 +5,7 @@ import { mockClient } from "aws-sdk-client-mock";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type CognitoUsers, createCognitoUsers } from "../leads/cognito-users";
 import type { DeletionRequestInput } from "../leads/deletion";
+import { type MemoryLeadEventPublisher, memoryLeadEventPublisher } from "../leads/events";
 import type { Lead } from "../leads/model";
 import type { LeadStreamDeps } from "../leads/stream";
 import { NOTIFY_FIXTURE, T0, VERIFIED_PHONE, confirmedLead, hashOf, leadHarness, signupUserId, startLead, username } from "../leads/testing";
@@ -38,6 +39,7 @@ interface Harness {
   readonly invoked: DeletionRequestInput[];
   readonly sent: SendEmailCommand["input"][];
   readonly lines: string[];
+  readonly events: MemoryLeadEventPublisher;
   unconfirmed: Array<{ username: string; createdAt: Date }>;
 }
 
@@ -47,7 +49,8 @@ function harness(): Harness {
   const invoked: DeletionRequestInput[] = [];
   const sent: SendEmailCommand["input"][] = [];
   const lines: string[] = [];
-  const h: Harness = { table, deleted, invoked, sent, lines, unconfirmed: [], deps: undefined as unknown as LeadStreamDeps };
+  const events = memoryLeadEventPublisher();
+  const h: Harness = { table, deleted, invoked, sent, lines, events, unconfirmed: [], deps: undefined as unknown as LeadStreamDeps };
   const cognito: CognitoUsers = {
     async deleteUser(name) {
       deleted.push(name);
@@ -71,6 +74,7 @@ function harness(): Harness {
       log: createLogger({ level: "debug", sink: (line) => lines.push(line) }),
       cognito,
       invokeDeletion: async (request: DeletionRequestInput) => void invoked.push(request),
+      leadEvents: events,
     } satisfies LeadStreamDeps,
   });
   return h;
@@ -137,6 +141,68 @@ describe("LeadStream [FL-118]", () => {
     await handleLeadStream({ Records: [modify(before as Lead, after)] }, h.deps);
     await handleLeadStream({ Records: [modify(before as Lead, after), modify(after, { ...after, version: after.version + 1 })] }, h.deps);
     expect(h.sent).toHaveLength(0);
+  });
+
+  it("[FL-128] the confirmation puts lead.registrado on the shared bus with the form, the consent and the attribution", async () => {
+    await startLead(h.deps.store, { name: "Ana Prueba", company: "Fibra de Prueba", jobTitle: "Coordinadora" });
+    const before = (await h.deps.store.get(hashOf(EMAIL))) as Lead;
+    const after = await confirmedLead(h.deps.store, { name: "Ana Prueba", company: "Fibra de Prueba", jobTitle: "Coordinadora" });
+    await handleLeadStream({ Records: [modify(before, after)] }, h.deps);
+    expect(h.events.published).toEqual([
+      {
+        type: "lead.registrado",
+        detail: {
+          version: 1,
+          demo: "cuadrilla",
+          cuentaId: "sub-0001",
+          email: EMAIL,
+          nombre: "Ana Prueba",
+          empresa: "Fibra de Prueba",
+          cargo: "Coordinadora",
+          idioma: "es",
+          consentimientoContacto: true,
+          consentimientoVersion: after.consents.CONTACT.textVersion,
+          utmSource: "linkedin",
+          utmCampaign: "fibra-2026",
+          ocurrioEn: after.confirmedAt,
+        },
+      },
+    ]);
+    expect(h.lines.join("\n")).not.toContain(EMAIL);
+  });
+
+  it("[FL-128] the phone's enrolment puts lead.verificado with the verified phone, once, together with the notice", async () => {
+    const confirmed = await confirmedLead(h.deps.store);
+    await h.deps.store.verifyPhone(hashOf(EMAIL), { sub: "sub-0001", phone: VERIFIED_PHONE, at: T0 });
+    const verified = (await h.deps.store.get(hashOf(EMAIL))) as Lead;
+    await handleLeadStream({ Records: [modify(confirmed, verified)] }, h.deps);
+    await handleLeadStream({ Records: [modify(confirmed, verified)] }, h.deps);
+    expect(h.events.published).toEqual([{ type: "lead.verificado", detail: { version: 1, demo: "cuadrilla", cuentaId: "sub-0001", email: EMAIL, telefono: VERIFIED_PHONE, ocurrioEn: T0.toISOString() } }]);
+    expect(h.lines.join("\n")).not.toContain(VERIFIED_PHONE.slice(1));
+  });
+
+  it("[FL-128] nothing for an excluded account: no contact consent, an @craftech.io address, the SES simulator (origin QA)", async () => {
+    for (const [email, contact] of [["sin.contacto@correo-ficticio.mx", false], ["ana@craftech.io", true], ["success+qa-1@simulator.amazonses.com", true]] as const) {
+      await startLead(h.deps.store, { email, contact });
+      const before = (await h.deps.store.get(hashOf(email))) as Lead;
+      const after = await confirmedLead(h.deps.store, { email, contact });
+      await handleLeadStream({ Records: [modify(before, after)] }, h.deps);
+    }
+    expect(h.events.published).toEqual([]);
+    const reasons = h.lines.map((line) => JSON.parse(line) as Record<string, unknown>).filter((line) => line.message === "lead.event.excluded").map((line) => line.reason);
+    expect(reasons).toEqual(["NO_CONTACT_CONSENT", "INTERNAL_DOMAIN", "SES_SIMULATOR"]);
+  });
+
+  it("[FL-128] a failed publication is one operation line and the confirmation goes on", async () => {
+    h.events.failWith = "ThrottlingException";
+    await startLead(h.deps.store, { user: 1 });
+    await startLead(h.deps.store, { user: 2 });
+    const before = (await h.deps.store.get(hashOf(EMAIL))) as Lead;
+    const after = await confirmedLead(h.deps.store, { user: 2 });
+    await expect(handleLeadStream({ Records: [modify(before, after)] }, h.deps)).resolves.toMatchObject({ confirmed: 1 });
+    expect(h.deleted).toEqual([username(1)]);
+    const failed = h.lines.map((line) => JSON.parse(line) as Record<string, unknown>).find((line) => line.metric === "LeadEventNotPublished");
+    expect(failed).toMatchObject({ type: "lead.registrado", errorName: "ThrottlingException", cuentaId: "sub-0001" });
   });
 
   it("[FL-118] REMOVE of a pending lead by TTL: each pending user out of Cognito and LEAD_EXPIRED with the leadId", async () => {

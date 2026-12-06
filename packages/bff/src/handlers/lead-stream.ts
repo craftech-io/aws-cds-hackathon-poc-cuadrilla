@@ -3,12 +3,14 @@
 // pending lead turning `CONFIRMED`, a lead removed by TTL) and, once a day, `{kind: "UNCONFIRMED_SWEEP"}`
 // from its schedule. The logic lives in leads/stream.ts; this entry only wires the linked resources:
 // `Leads`, `LeadNotifyChannel` + `LeadConfig` (the notice), `Auth` (the pool of the Cognito calls) and
-// `GuestAccountDeletion` (invoked asynchronously for an expired confirmed lead).
+// `GuestAccountDeletion` (invoked asynchronously for an expired confirmed lead). The lead events go to the
+// account's shared bus `demos-leads` by its fixed name (leads/events.ts): not a resource of this app.
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { SESv2Client } from "@aws-sdk/client-sesv2";
 import { z } from "zod";
 import { type CognitoUsers, createCognitoUsers } from "../leads/cognito-users";
 import { leadConfig, leadNotifyChannel } from "../leads/config";
+import { eventBridgeLeadPublisher } from "../leads/events";
 import { DeletionRequest, type DeletionRequestInput } from "../leads/deletion";
 import { dynamoLeadStore } from "../leads/dynamo-table";
 import { type LeadStreamDeps, type StreamSummary, handleLeadRecords, sweepUnconfirmed } from "../leads/stream";
@@ -23,6 +25,7 @@ const LinkedFunction = z.object({ name: z.string().min(1) });
 let ses: SESv2Client | undefined;
 let lambda: LambdaClient | undefined;
 let cognito: CognitoUsers | undefined;
+const leadEvents = eventBridgeLeadPublisher();
 
 /** `Event` invocation: the deletion runs on its own budget, and Lambda retries it twice on failure. */
 export function asyncDeletionInvoker(client: Pick<LambdaClient, "send">, functionName: () => string): (request: DeletionRequestInput) => Promise<void> {
@@ -48,6 +51,7 @@ export function defaultLeadStreamDeps(log: Logger): LeadStreamDeps {
     log,
     cognito,
     invokeDeletion: asyncDeletionInvoker(lambda, () => readLinked("GuestAccountDeletion", LinkedFunction).name),
+    leadEvents,
   };
 }
 
